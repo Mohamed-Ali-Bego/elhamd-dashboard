@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>داش بورد مبيعات الحمد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#faf6f3; --card:#ffffff; --ink:#2b1a14; --muted:#8a7469; --line:#eee2db;
+    --brand:#b5462b; --brand-dark:#7a2e1c; --brand-soft:#f3e2dc; --accent:#e2a17d;
+    --good:#2f7d4f; --good-bg:#dff1e5; --bad:#b3261e; --bad-bg:#fbe1de; --slate:#4f6d7a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.5}
+  header{background:linear-gradient(120deg,var(--brand-dark),var(--brand));color:#fff;padding:28px 20px 70px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  header h1{margin:0;font-size:clamp(22px,3.4vw,32px);font-weight:800}
+  header p{margin:4px 0 0;opacity:.85;font-size:14px}
+  .periods{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .periods button{font:inherit;font-size:14px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;padding:6px 14px;border-radius:999px;cursor:pointer}
+  .periods button.on{background:#fff;color:var(--brand-dark);border-color:#fff;font-weight:700}
+  main{margin-top:-48px;padding-bottom:40px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px}
+  .kpi{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:0 1px 3px rgba(60,30,20,.08)}
+  .kpi .l{color:var(--muted);font-size:13px}
+  .kpi .v{font-size:24px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+  .kpi .s{font-size:12px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px;margin-top:14px}
+  .card{background:var(--card);border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(60,30,20,.08);min-width:0}
+  .card h2{font-size:16px;margin:0 0 10px;font-weight:700}
+  .card.wide{grid-column:1/-1}
+  .chart{position:relative;height:280px}
+  .insights{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .insights li{background:var(--brand-soft);border-radius:10px;padding:10px 12px;font-size:14px}
+  .tbl-wrap{overflow:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  th{background:var(--brand-soft);font-weight:700;position:sticky;top:0}
+  td.n{text-align:left}
+  .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-weight:700}
+  .pill.g{background:var(--good-bg);color:var(--good)} .pill.b{background:var(--bad-bg);color:var(--bad)} .pill.m{background:#f3eee9;color:var(--muted)}
+  .tools{display:flex;gap:10px;align-items:center;margin-bottom:8px;font-size:13px;color:var(--muted)}
+  .tools label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  #state{padding:40px;text-align:center;color:var(--muted)}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>داش بورد مبيعات الحمد كولاجين</h1>
+    <p id="updated">بيتحمّل…</p>
+    <div class="periods" id="periods"></div>
+  </div>
+</header>
+<main class="wrap">
+  <div id="state">بيتحمّل البيانات…</div>
+  <div id="app" hidden>
+    <section class="kpis" id="kpis"></section>
+
+    <div class="grid">
+      <div class="card wide"><h2>أهم الملاحظات</h2><ul class="insights" id="insights"></ul></div>
+      <div class="card"><h2>المبيعات وعدد الطلبات بالشهر</h2><div class="chart"><canvas id="cMonthly"></canvas></div></div>
+      <div class="card"><h2>آخر 60 يوم: المبيعات مقابل صرف الإعلانات</h2><div class="chart"><canvas id="cDaily"></canvas></div></div>
+      <div class="card wide">
+        <h2>الحملات الإعلانية (ميتا)</h2>
+        <div class="tools"><label><input type="checkbox" id="activeOnly" checked> الحملات اللي صرفت في آخر 30 يوم بس</label></div>
+        <div class="tbl-wrap"><table id="tCamps"></table></div>
+      </div>
+      <div class="card"><h2>الطلبات حسب المصدر</h2><div class="chart"><canvas id="cChannels"></canvas></div></div>
+      <div class="card"><h2>أكتر المنتجات والعروض مبيعًا</h2><div class="chart"><canvas id="cProducts"></canvas></div></div>
+      <div class="card"><h2>الطلبات حسب الساعة</h2><div class="chart"><canvas id="cHours"></canvas></div></div>
+      <div class="card"><h2>الطلبات حسب أيام الأسبوع</h2><div class="chart"><canvas id="cWeek"></canvas></div></div>
+      <div class="card"><h2>حالات الطلبات</h2><div class="chart"><canvas id="cStatus"></canvas></div></div>
+      <div class="card"><h2>المحافظات</h2><div class="chart"><canvas id="cGov"></canvas></div></div>
+    </div>
+  </div>
+</main>
+<footer class="wrap">البيانات بتتحدّث لوحدها كل ساعة من الموقع وإعلانات ميتا. الأرقام مجمّعة ومفيهاش بيانات عملاء.</footer>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbyI7K90bNJwm3Hk8wDJb3ZOHuUdBnBRKeDgDt8OpbTPoPjleyuBEbgYgsPpo_oX9wYUdA/exec';
+const C = { brand:'#b5462b', dark:'#7a2e1c', accent:'#e2a17d', slate:'#4f6d7a', green:'#8fb996', sand:'#d9c5b2', muted:'#8a7469' };
+const PALETTE = [C.brand, C.slate, C.accent, C.green, C.sand, C.dark, '#c9a227', '#9b6a8f'];
+const nf = new Intl.NumberFormat('en-US');
+const num = v => (v === '' || v == null || isNaN(v)) ? '—' : nf.format(Math.round(v));
+const pct = v => (v === '' || v == null || isNaN(v)) ? '—' : Math.round(v * 100) + '%';
+const egp = v => (v === '' || v == null || isNaN(v)) ? '—' : nf.format(Math.round(v)) + ' ج';
+
+Chart.defaults.font.family = 'Cairo, system-ui, sans-serif';
+Chart.defaults.color = '#5c463c';
+Chart.defaults.plugins.legend.position = 'bottom';
+Chart.defaults.maintainAspectRatio = false;
+
+let DATA, period = 0;
+const PERIOD_NAMES = ['الشهر ده', 'الشهر اللي فات', 'آخر 30 يوم', 'من الأول'];
+
+async function load() {
+  try {
+    const r = await fetch(API, { cache: 'no-store' });
+    DATA = await r.json();
+  } catch (e) {
+    document.getElementById('state').textContent = 'مقدرتش أجيب البيانات دلوقتي. جرّب تعمل ريفرش بعد شوية.';
+    return;
+  }
+  document.getElementById('state').hidden = true;
+  document.getElementById('app').hidden = false;
+  document.getElementById('updated').textContent = 'آخر تحديث: ' + DATA.updated + ' (بتوقيت القاهرة)';
+  const p = document.getElementById('periods');
+  PERIOD_NAMES.forEach((n, i) => {
+    const b = document.createElement('button'); b.textContent = n; if (i === period) b.className = 'on';
+    b.onclick = () => { period = i; [...p.children].forEach((x, j) => x.className = j === i ? 'on' : ''); renderKpis(); };
+    p.appendChild(b);
+  });
+  renderKpis(); renderInsights(); renderCharts(); renderCampaigns();
+  document.getElementById('activeOnly').onchange = renderCampaigns;
+}
+
+function renderKpis() {
+  const r = DATA.kpis.rows[period];
+  const [, orders, sales, aov, deliv, cancel, repeat, spend, roas, cpo] = r;
+  const cards = [
+    ['المبيعات', egp(sales), orders + ' طلب'],
+    ['متوسط الطلب', egp(aov), ''],
+    ['صرف الإعلانات', egp(spend), ''],
+    ['ROAS', roas === '' ? '—' : (+roas).toFixed(1) + 'x', 'كل جنيه إعلانات جاب كام'],
+    ['تكلفة الطلب', egp(cpo), 'صرف ÷ طلبات'],
+    ['نسبة التسليم', pct(deliv), 'من الطلبات اللي اتقفلت'],
+    ['نسبة الإلغاء', pct(cancel), ''],
+    ['عملاء متكررين', pct(repeat), 'من الطلبات'],
+  ];
+  document.getElementById('kpis').innerHTML = cards.map(c =>
+    `<div class="kpi"><div class="l">${c[0]}</div><div class="v">${c[1]}</div><div class="s">${c[2]}</div></div>`).join('');
+}
+
+function renderInsights() {
+  const k = DATA.kpis.rows, m = k[0], last = k[1], all = k[3];
+  const out = [];
+  const ch = DATA.channels.rows, chTot = ch.reduce((a, r) => a + r[1], 0);
+  const meta = ch.filter(r => /Meta|Instagram/.test(r[0])).reduce((a, r) => a + r[1], 0);
+  if (chTot) out.push(`ميتا (فيسبوك + إنستجرام) جابت ${Math.round(meta / chTot * 100)}% من الطلبات، يعني الإعلانات هي المصدر الأساسي للبيع.`);
+  if (all[8] !== '') out.push(`من أول ما بدأنا: كل جنيه اتصرف على إعلانات ميتا جاب حوالي ${(+all[8]).toFixed(1)} جنيه مبيعات، وتكلفة الطلب ${egp(all[9])}.`);
+  if (m[4] !== '' && last[4] !== '') out.push(`نسبة التسليم الشهر ده ${pct(m[4])} مقابل ${pct(last[4])} الشهر اللي فات.`);
+  out.push(`العملاء المتكررين ${pct(all[6])} بس من الطلبات. دي أكبر فرصة: متابعة العميل بعد الطلب الأول (واتساب/عرض خاص) ممكن تزوّد المبيعات من غير صرف إعلانات زيادة.`);
+  const top = DATA.products.rows[0]; if (top) out.push(`أكتر منتج مبيعًا: ${top[0]} (${egp(top[1])}).`);
+  const camps = DATA.campaigns.rows.filter(r => +r[2] > 0).sort((a, b) => (+b[5] || 0) - (+a[5] || 0));
+  if (camps.length) out.push(`أعلى ROAS في آخر 30 يوم: «${camps[0][0]}» (${(+camps[0][5]).toFixed(1)}x من ${egp(camps[0][2])} صرف).`);
+  const losing = camps.filter(r => r[5] !== '' && +r[5] < 1);
+  if (losing.length) out.push(`فيه ${losing.length} حملة ROAS بتاعها أقل من 1 في آخر 30 يوم (بتخسر): ${losing.map(r => '«' + r[0] + '»').join('، ')}.`);
+  const wk = [...DATA.weekdays.rows].sort((a, b) => b[1] - a[1]);
+  if (wk.length) out.push(`أكتر أيام طلبات: ${wk[0][0]} و${wk[1][0]}، وأقلها ${wk[wk.length - 1][0]}.`);
+  document.getElementById('insights').innerHTML = out.map(t => `<li>${t}</li>`).join('');
+}
+
+function bar(id, labels, values, opts = {}) {
+  return new Chart(document.getElementById(id), {
+    type: 'bar',
+    data: { labels, datasets: [{ data: values, backgroundColor: opts.color || C.brand, borderRadius: 4, label: opts.label || '' }] },
+    options: { indexAxis: opts.horizontal ? 'y' : 'x', plugins: { legend: { display: false } },
+      scales: { x: { grid: { display: !opts.horizontal ? false : true } }, y: { grid: { display: opts.horizontal ? false : true } } } }
+  });
+}
+
+function renderCharts() {
+  const mo = DATA.monthly.rows;
+  new Chart(document.getElementById('cMonthly'), {
+    data: { labels: mo.map(r => r[0]), datasets: [
+      { type: 'bar', label: 'المبيعات (ج)', data: mo.map(r => r[2]), backgroundColor: C.brand, borderRadius: 4, yAxisID: 'y' },
+      { type: 'line', label: 'الطلبات', data: mo.map(r => r[1]), borderColor: C.slate, backgroundColor: C.slate, tension: .3, yAxisID: 'y1' } ] },
+    options: { scales: { y: { position: 'right' }, y1: { position: 'left', grid: { display: false } }, x: { grid: { display: false } } } }
+  });
+  const d = DATA.daily.rows;
+  new Chart(document.getElementById('cDaily'), {
+    data: { labels: d.map(r => String(r[0]).slice(5)), datasets: [
+      { type: 'line', label: 'المبيعات (ج)', data: d.map(r => r[2]), borderColor: C.brand, backgroundColor: 'rgba(181,70,43,.12)', fill: true, tension: .3, pointRadius: 0 },
+      { type: 'line', label: 'صرف الإعلانات (ج)', data: d.map(r => Math.round(r[3])), borderColor: C.slate, tension: .3, pointRadius: 0 } ] },
+    options: { interaction: { mode: 'index', intersect: false }, scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 10 } } } }
+  });
+  const ch = DATA.channels.rows;
+  new Chart(document.getElementById('cChannels'), { type: 'doughnut',
+    data: { labels: ch.map(r => r[0]), datasets: [{ data: ch.map(r => r[1]), backgroundColor: PALETTE, borderWidth: 2, borderColor: '#fff' }] },
+    options: { cutout: '58%' } });
+  const pr = DATA.products.rows;
+  bar('cProducts', pr.map(r => r[0].length > 26 ? r[0].slice(0, 25) + '…' : r[0]), pr.map(r => r[1]), { horizontal: true });
+  const h = DATA.hours.rows;
+  bar('cHours', h.map((r, i) => i + ':00'), h.map(r => r[1]), { color: C.accent });
+  const w = DATA.weekdays.rows;
+  bar('cWeek', w.map(r => r[0]), w.map(r => r[1]), { color: C.slate });
+  const st = DATA.statuses.rows;
+  new Chart(document.getElementById('cStatus'), { type: 'doughnut',
+    data: { labels: st.map(r => r[0]), datasets: [{ data: st.map(r => r[1]), backgroundColor: [C.green, C.brand, C.sand, C.accent, C.slate], borderWidth: 2, borderColor: '#fff' }] },
+    options: { cutout: '58%' } });
+  const g = DATA.governorates.rows;
+  bar('cGov', g.map(r => r[0]), g.map(r => r[1]), { horizontal: true, color: C.accent });
+}
+
+function roasPill(v) {
+  if (v === '' || v == null) return '<span class="pill m">—</span>';
+  const n = +v, cls = n < 1 ? 'b' : n >= 3 ? 'g' : 'm';
+  return `<span class="pill ${cls}">${n.toFixed(1)}x</span>`;
+}
+
+function renderCampaigns() {
+  const only = document.getElementById('activeOnly').checked;
+  const rows = DATA.campaigns.rows.filter(r => !only || +r[2] > 0);
+  const head = ['الحملة', 'آخر يوم صرف', 'صرف 30 يوم', 'طلبات 30 يوم', 'مبيعات 30 يوم', 'ROAS 30 يوم', 'تكلفة الطلب 30 يوم', 'الصرف كله', 'الطلبات كلها', 'ROAS الكلي'];
+  const body = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${num(r[2])}</td><td class="n">${num(r[3])}</td><td class="n">${num(r[4])}</td><td>${roasPill(r[5])}</td><td class="n">${num(r[6])}</td><td class="n">${num(r[7])}</td><td class="n">${num(r[8])}</td><td>${roasPill(r[10])}</td></tr>`).join('');
+  document.getElementById('tCamps').innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${body || '<tr><td colspan="10">مفيش حملات</td></tr>'}</tbody>`;
+}
+
+load();
+</script>
+</body>
+</html>
