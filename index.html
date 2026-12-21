@@ -116,8 +116,8 @@ Chart.defaults.color = '#5c463c';
 Chart.defaults.plugins.legend.position = 'bottom';
 Chart.defaults.maintainAspectRatio = false;
 
-let DATA, period = 0;
-const PERIOD_NAMES = ['الشهر ده', 'الشهر اللي فات', 'آخر 30 يوم', 'من الأول'];
+let DATA, period = 1;
+const PERIOD_NAMES = ['النهارده', 'الشهر ده', 'الشهر اللي فات', 'آخر 30 يوم', 'من الأول'];
 
 async function load() {
   try {
@@ -171,8 +171,14 @@ function renderToday() {
       ${M.target ? `<div class="cmp"><span>محتاج ${egp(M.neededPerDay)} في اليوم (المعدل دلوقتي ${egp(M.avgPerDay)})</span></div>` : ''}</div>`;
 }
 
+function todayRow() {
+  const t = DATA.live && DATA.live.days && DATA.live.days.today;
+  if (!t) return ['', 0, 0, '', '', '', '', '', '', ''];
+  return ['', t.orders, t.sales, t.orders ? t.sales / t.orders : '', '', '', '', t.spend || '', t.spend ? t.sales / t.spend : '', t.spend && t.orders ? t.spend / t.orders : ''];
+}
+
 function renderKpis() {
-  const r = DATA.kpis.rows[period];
+  const r = period === 0 ? todayRow() : DATA.kpis.rows[period - 1];
   const [, orders, sales, aov, deliv, cancel, repeat, spend, roas, cpo] = r;
   const cards = [
     ['المبيعات', egp(sales), orders + ' طلب'],
