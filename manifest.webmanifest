@@ -1,0 +1,26 @@
+{
+  "name": "داش بورد الحمد كولاجين",
+  "short_name": "الحمد",
+  "description": "مبيعات وإعلانات الحمد كولاجين",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6f3",
+  "theme_color": "#7a2e1c",
+  "icons": [
+    {
+      "src": "https://elhamdcollagen.com/wp-content/uploads/2026/06/elhamdcollagen-logo2-192x192.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "https://elhamdcollagen.com/wp-content/uploads/2026/06/elhamdcollagen-logo2.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
