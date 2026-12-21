@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>داش بورد مبيعات الحمد</title>
+<meta name="theme-color" content="#7a2e1c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="https://elhamdcollagen.com/wp-content/uploads/2026/06/elhamdcollagen-logo2-192x192.webp" type="image/webp">
+<link rel="apple-touch-icon" href="https://elhamdcollagen.com/wp-content/uploads/2026/06/elhamdcollagen-logo2-180x180.webp">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الحمد">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
@@ -61,6 +69,12 @@
   .tag{font-size:12px;padding:1px 8px;border-radius:999px;background:#f3eee9;color:var(--muted)}
   .tag.bad{background:var(--bad-bg);color:var(--bad)} .tag.ok{background:var(--good-bg);color:var(--good)} .tag.warn{background:#fff3d6;color:#8a5a00}
   td.wrap{white-space:normal;min-width:160px;max-width:260px}
+  .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand img{width:52px;height:52px;border-radius:14px;background:#fff;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .install{margin-inline-start:auto;font:inherit;font-size:14px;font-weight:700;border:0;background:#fff;color:var(--brand-dark);padding:8px 16px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .install[hidden]{display:none}
+  .ios-hint{display:none;margin-top:12px;background:rgba(255,255,255,.15);border-radius:12px;padding:10px 14px;font-size:14px}
+  .ios-hint.on{display:block}
   #state{padding:40px;text-align:center;color:var(--muted)}
   footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
 </style>
@@ -68,7 +82,12 @@
 <body>
 <header>
   <div class="wrap">
-    <h1>داش بورد مبيعات الحمد كولاجين</h1>
+    <div class="brand">
+      <img src="https://elhamdcollagen.com/wp-content/uploads/2026/06/elhamdcollagen-logo2-192x192.webp" alt="الحمد كولاجين">
+      <h1>داش بورد مبيعات الحمد كولاجين</h1>
+      <button class="install" id="installBtn" hidden>⬇ نزّل التطبيق</button>
+    </div>
+    <div class="ios-hint" id="iosHint">على الآيفون: افتح الصفحة من Safari، دوس على زرار المشاركة <b>⎋</b> تحت، وبعدين <b>«إضافة إلى الشاشة الرئيسية»</b>. هيظهر التطبيق بلوجو الحمد على الموبايل.</div>
     <p id="updated">بيتحمّل…</p>
     <div class="periods" id="periods"></div>
   </div>
@@ -295,6 +314,23 @@ function renderCampaigns() {
   document.getElementById('tCamps').innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => '<tr>' + r.join('') + '</tr>').join('') || `<tr><td colspan="${head.length}">مفيش بيانات</td></tr>`}</tbody>`;
 }
 function n(v) { return `<td class="n">${num(v)}</td>`; }
+
+// ---- install as app (PWA) ----
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+(function () {
+  const btn = document.getElementById('installBtn'), hint = document.getElementById('iosHint');
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (standalone) return;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let deferred = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; btn.hidden = false; });
+  window.addEventListener('appinstalled', () => { btn.hidden = true; deferred = null; });
+  if (ios) btn.hidden = false;
+  btn.onclick = async () => {
+    if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; btn.hidden = true; }
+    else hint.classList.toggle('on');
+  };
+})();
 
 load();
 </script>
