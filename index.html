@@ -7,8 +7,8 @@
 <title>داش بورد مبيعات الحمد</title>
 <meta name="theme-color" content="#7a2e1c">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="https://elhamdcollagen.com/wp-content/uploads/2026/06/elhamdcollagen-logo2-192x192.webp" type="image/webp">
-<link rel="apple-touch-icon" href="https://elhamdcollagen.com/wp-content/uploads/2026/06/elhamdcollagen-logo2-180x180.webp">
+<link rel="icon" href="logo-192.png" type="image/png">
+<link rel="apple-touch-icon" href="logo-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="الحمد">
@@ -18,64 +18,87 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
   :root{
-    --bg:#faf6f3; --card:#ffffff; --ink:#2b1a14; --muted:#8a7469; --line:#eee2db;
+    --bg:#faf6f3; --card:#fff; --ink:#2b1a14; --muted:#8a7469; --line:#eee2db;
     --brand:#b5462b; --brand-dark:#7a2e1c; --brand-soft:#f3e2dc; --accent:#e2a17d;
-    --good:#2f7d4f; --good-bg:#dff1e5; --bad:#b3261e; --bad-bg:#fbe1de; --slate:#4f6d7a;
+    --good:#2f7d4f; --good-bg:#dff1e5; --bad:#b3261e; --bad-bg:#fbe1de; --warn:#8a5a00; --warn-bg:#fff3d6; --slate:#4f6d7a;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.5}
-  header{background:linear-gradient(120deg,var(--brand-dark),var(--brand));color:#fff;padding:28px 20px 26px}
+  .num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+  header{background:linear-gradient(120deg,var(--brand-dark),var(--brand));color:#fff;padding:22px 0 18px}
   .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-  header h1{margin:0;font-size:clamp(22px,3.4vw,32px);font-weight:800}
-  header p{margin:4px 0 0;opacity:.85;font-size:14px}
-  .periods{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-  .periods button{font:inherit;font-size:14px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;padding:6px 14px;border-radius:999px;cursor:pointer}
-  .periods button.on{background:#fff;color:var(--brand-dark);border-color:#fff;font-weight:700}
-  main{margin-top:18px;padding-bottom:40px}
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px}
-  .kpi{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:0 1px 3px rgba(60,30,20,.08)}
-  .kpi .l{color:var(--muted);font-size:13px}
-  .kpi .v{font-size:21px;white-space:nowrap;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
-  .kpi .s{font-size:12px;color:var(--muted)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px;margin-top:14px}
-  .card{background:var(--card);border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(60,30,20,.08);min-width:0}
-  .card h2{font-size:16px;margin:0 0 10px;font-weight:700}
-  .card.wide{grid-column:1/-1}
-  .chart{position:relative;height:280px}
-  .insights{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-  .insights li{background:var(--brand-soft);border-radius:10px;padding:10px 12px;font-size:14px}
-  .tbl-wrap{overflow:auto}
-  table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
-  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-  th{background:var(--brand-soft);font-weight:700;position:sticky;top:0}
-  td.n{text-align:left}
-  .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-weight:700}
-  .pill.g{background:var(--good-bg);color:var(--good)} .pill.b{background:var(--bad-bg);color:var(--bad)} .pill.m{background:#f3eee9;color:var(--muted)}
-  .tools{display:flex;gap:10px;align-items:center;margin-bottom:8px;font-size:13px;color:var(--muted)}
-  .tools label{display:flex;gap:6px;align-items:center;cursor:pointer}
-  .today{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-bottom:12px}
-  .tcard{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:0 1px 3px rgba(60,30,20,.08)}
-  .tcard .l{color:var(--muted);font-size:13px}
-  .tcard .v{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
-  .cmp{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:4px}
-  .up{color:var(--good);font-weight:700} .down{color:var(--bad);font-weight:700} .flat{color:var(--muted);font-weight:700}
-  .bar{height:12px;background:#f1e7e2;border-radius:999px;overflow:hidden;margin:8px 0 6px}
-  .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--brand));border-radius:999px}
-  .sub{font-size:13px;color:var(--muted)}
-  .sec{font-size:15px;font-weight:700;margin:4px 0 8px}
-  .tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
-  .tabs button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;padding:5px 12px;border-radius:999px;cursor:pointer;color:var(--ink)}
-  .tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
-  .tag{font-size:12px;padding:1px 8px;border-radius:999px;background:#f3eee9;color:var(--muted)}
-  .tag.bad{background:var(--bad-bg);color:var(--bad)} .tag.ok{background:var(--good-bg);color:var(--good)} .tag.warn{background:#fff3d6;color:#8a5a00}
-  td.wrap{white-space:normal;min-width:160px;max-width:260px}
   .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .brand img{width:52px;height:52px;border-radius:14px;background:#fff;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-  .install{margin-inline-start:auto;font:inherit;font-size:14px;font-weight:700;border:0;background:#fff;color:var(--brand-dark);padding:8px 16px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  header h1{margin:0;font-size:clamp(20px,3.4vw,30px);font-weight:800}
+  header p{margin:4px 0 0;opacity:.85;font-size:13px}
+  .install{margin-inline-start:auto;font:inherit;font-size:14px;font-weight:700;border:0;background:#fff;color:var(--brand-dark);padding:8px 16px;border-radius:999px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
   .install[hidden]{display:none}
   .ios-hint{display:none;margin-top:12px;background:rgba(255,255,255,.15);border-radius:12px;padding:10px 14px;font-size:14px}
   .ios-hint.on{display:block}
-  #state{padding:40px;text-align:center;color:var(--muted)}
+  .filters{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .chip{font:inherit;font-size:14px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;padding:5px 13px;border-radius:999px;cursor:pointer}
+  .chip.on{background:#fff;color:var(--brand-dark);border-color:#fff;font-weight:700}
+  .dates{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px}
+  .dates input{font:inherit;font-size:13px;border:0;border-radius:8px;padding:4px 6px;direction:ltr}
+  .dates button{font:inherit;font-size:13px;border:0;border-radius:8px;padding:5px 12px;background:var(--accent);color:var(--brand-dark);font-weight:700;cursor:pointer}
+  .rangeLabel{margin-top:8px;font-size:13px;opacity:.9}
+  main{margin-top:16px;padding-bottom:40px}
+  .sec{font-size:16px;font-weight:800;margin:18px 0 8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+  .sec small{font-weight:400;color:var(--muted);font-size:12px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+  .card,.kpi,.tcard{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:0 1px 3px rgba(60,30,20,.08);min-width:0}
+  .kpi .l,.tcard .l{color:var(--muted);font-size:13px}
+  .kpi .v,.tcard .v{font-size:24px;font-weight:800;line-height:1.3}
+  .kpi .s,.sub{font-size:12.5px;color:var(--muted)}
+  .kpi .split{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}
+  .kpi .split .v2{font-size:17px;font-weight:700}
+  .kpi .meta{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px;display:grid;gap:2px;font-size:12.5px;color:var(--muted)}
+  .cmp{font-size:12.5px;margin-top:4px;color:var(--muted)}
+  .up{color:var(--good);font-weight:700} .down{color:var(--bad);font-weight:700} .flat{color:var(--muted);font-weight:700}
+  .bar{height:12px;background:#f1e7e2;border-radius:999px;overflow:hidden;margin:8px 0 6px}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--brand));border-radius:999px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px;margin-top:14px}
+  .card h2{font-size:16px;margin:0 0 10px;font-weight:700}
+  .card.wide{grid-column:1/-1}
+  .chart{position:relative;height:280px}
+  .src{margin-top:8px;font-size:11.5px;color:var(--muted)}
+  .note{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .insights{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .insights li{background:var(--brand-soft);border-radius:10px;padding:10px 12px;font-size:14px;display:flex;gap:8px;align-items:flex-start}
+  .tag{flex:none;font-size:12px;padding:1px 9px;border-radius:999px;font-weight:700}
+  .tag.money{background:var(--good-bg);color:var(--good)} .tag.opp{background:#e3edf5;color:var(--slate)} .tag.risk{background:var(--bad-bg);color:var(--bad)}
+  .tag.ok{background:var(--good-bg);color:var(--good)} .tag.warn{background:var(--warn-bg);color:var(--warn)} .tag.bad{background:var(--bad-bg);color:var(--bad)} .tag.m{background:#f3eee9;color:var(--muted)}
+  details.more{margin-top:8px} details.more summary{cursor:pointer;color:var(--brand);font-weight:700;font-size:14px}
+  details.more ul{margin-top:8px}
+  .tbl-wrap{overflow:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+  th{background:var(--brand-soft);font-weight:700;position:sticky;top:0;white-space:nowrap}
+  td.n{text-align:left;white-space:nowrap}
+  td.name{min-width:170px;word-break:break-word}
+  tr.var td{color:var(--muted);font-size:12.5px} tr.var td.name{padding-inline-start:26px}
+  .share{display:flex;align-items:center;gap:6px;justify-content:flex-end} .share i{display:inline-block;height:8px;background:var(--accent);border-radius:4px}
+  .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-weight:700}
+  .pill.g{background:var(--good-bg);color:var(--good)} .pill.b{background:var(--bad-bg);color:var(--bad)} .pill.m{background:#f3eee9;color:var(--muted)}
+  .tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+  .tabs button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;padding:5px 12px;border-radius:999px;cursor:pointer;color:var(--ink)}
+  .tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+  .adcards{display:none;gap:10px}
+  .adcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .adcard .t{font-weight:700;word-break:break-word} .adcard .p{font-size:12px;color:var(--muted);word-break:break-word}
+  .adcard .m4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;text-align:center}
+  .adcard .m4 b{display:block;font-size:15px;color:var(--ink)} .adcard .m4 span{font-size:11px;color:var(--muted)}
+  .adcard details{margin-top:6px;font-size:13px} .adcard summary{cursor:pointer;color:var(--brand)}
+  .adcard dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0} .adcard dt{color:var(--muted)} .adcard dd{margin:0}
+  @media (max-width:640px){ .adtable{display:none} .adcards{display:grid} .kpi .v{font-size:22px} }
+  .sk{background:linear-gradient(90deg,#f0e6e1 25%,#f8f1ed 50%,#f0e6e1 75%);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:10px}
+  @keyframes sh{to{background-position:-200% 0}}
+  .skcard{height:120px}
+  .busy main{opacity:.55;pointer-events:none;transition:opacity .2s}
+  .msg{background:var(--card);border-radius:14px;padding:24px;text-align:center;box-shadow:0 1px 3px rgba(60,30,20,.08);margin-top:16px}
+  .msg button,.msg input{font:inherit;font-size:15px;border-radius:10px;padding:8px 14px}
+  .msg button{border:0;background:var(--brand);color:#fff;font-weight:700;cursor:pointer;margin-top:10px}
+  .msg input{border:1px solid var(--line);direction:ltr;text-align:center;width:200px;max-width:100%}
   footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
 </style>
 </head>
@@ -83,255 +106,326 @@
 <header>
   <div class="wrap">
     <div class="brand">
-      <img src="https://elhamdcollagen.com/wp-content/uploads/2026/06/elhamdcollagen-logo2-192x192.webp" alt="الحمد كولاجين">
+      <img src="logo-192.png" alt="الحمد كولاجين" onerror="this.onerror=null;this.src='https://elhamdcollagen.com/wp-content/uploads/2026/06/elhamdcollagen-logo2-192x192.webp'">
       <h1>داش بورد مبيعات الحمد كولاجين</h1>
       <button class="install" id="installBtn" hidden>⬇ نزّل التطبيق</button>
     </div>
-    <div class="ios-hint" id="iosHint">على الآيفون: افتح الصفحة من Safari، دوس على زرار المشاركة <b>⎋</b> تحت، وبعدين <b>«إضافة إلى الشاشة الرئيسية»</b>. هيظهر التطبيق بلوجو الحمد على الموبايل.</div>
-    <p id="updated">بيتحمّل…</p>
-    <div class="periods" id="periods"></div>
+    <div class="ios-hint" id="iosHint">على الآيفون: افتح الصفحة من Safari، دوس على زرار المشاركة تحت، وبعدين <b>«إضافة إلى الشاشة الرئيسية»</b>. هيظهر التطبيق بلوجو الحمد على الموبايل.</div>
+    <p id="updated">&nbsp;</p>
+    <div class="filters" id="chips"></div>
+    <div class="filters dates">
+      <label>من <input type="date" id="dFrom"></label>
+      <label>إلى <input type="date" id="dTo"></label>
+      <button id="dGo">اعرض</button>
+    </div>
+    <div class="rangeLabel" id="rangeLabel"></div>
   </div>
 </header>
-<main class="wrap">
-  <div id="state">بيتحمّل البيانات…</div>
-  <div id="app" hidden>
-    <div class="sec" id="todayTitle">النهارده</div>
-    <section class="today" id="today"></section>
-    <div class="sec" id="periodTitle">أرقام الفترة</div>
-    <section class="kpis" id="kpis"></section>
-
-    <div class="grid">
-      <div class="card wide"><h2>أهم الملاحظات</h2><ul class="insights" id="insights"></ul></div>
-      <div class="card"><h2>المبيعات وعدد الطلبات بالشهر</h2><div class="chart"><canvas id="cMonthly"></canvas></div></div>
-      <div class="card"><h2>آخر 60 يوم: المبيعات مقابل صرف الإعلانات</h2><div class="chart"><canvas id="cDaily"></canvas></div></div>
-      <div class="card wide">
-        <h2>الإعلانات (ميتا)</h2>
-        <div class="tabs" id="adTabs"><button data-t="c" class="on">الحملات</button><button data-t="s">مجموعات الإعلانات</button><button data-t="a">الإعلانات</button></div>
-        <div class="tools"><label><input type="checkbox" id="activeOnly" checked> اللي صرفت في آخر 30 يوم بس</label><span id="adNote"></span></div>
-        <div class="tbl-wrap"><table id="tCamps"></table></div>
-      </div>
-      <div class="card"><h2>الطلبات حسب المصدر</h2><div class="chart"><canvas id="cChannels"></canvas></div></div>
-      <div class="card"><h2>أكتر المنتجات والعروض مبيعًا</h2><div class="chart"><canvas id="cProducts"></canvas></div></div>
-      <div class="card"><h2>الطلبات حسب الساعة</h2><div class="chart"><canvas id="cHours"></canvas></div></div>
-      <div class="card"><h2>الطلبات حسب أيام الأسبوع</h2><div class="chart"><canvas id="cWeek"></canvas></div></div>
-      <div class="card"><h2>حالات الطلبات</h2><div class="chart"><canvas id="cStatus"></canvas></div></div>
-      <div class="card"><h2>المحافظات</h2><div class="chart"><canvas id="cGov"></canvas></div></div>
-    </div>
-  </div>
-</main>
-<footer class="wrap">البيانات بتتحدّث لوحدها كل ساعة من الموقع وإعلانات ميتا. الأرقام مجمّعة ومفيهاش بيانات عملاء.</footer>
+<main class="wrap" id="main"></main>
+<footer class="wrap">البيانات بتتحدّث لوحدها كل ساعة من الموقع (WooCommerce) وإعلانات ميتا. الأرقام مجمّعة ومفيهاش بيانات عملاء.</footer>
 
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbyI7K90bNJwm3Hk8wDJb3ZOHuUdBnBRKeDgDt8OpbTPoPjleyuBEbgYgsPpo_oX9wYUdA/exec';
 const C = { brand:'#b5462b', dark:'#7a2e1c', accent:'#e2a17d', slate:'#4f6d7a', green:'#8fb996', sand:'#d9c5b2', muted:'#8a7469' };
 const PALETTE = [C.brand, C.slate, C.accent, C.green, C.sand, C.dark, '#c9a227', '#9b6a8f'];
+const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const nf = new Intl.NumberFormat('en-US');
-const num = v => (v === '' || v == null || isNaN(v)) ? '—' : nf.format(Math.round(v));
-const pct = v => (v === '' || v == null || isNaN(v)) ? '—' : Math.round(v * 100) + '%';
-const egp = v => (v === '' || v == null || isNaN(v)) ? '—' : nf.format(Math.round(v)) + ' ج';
+const ok = v => !(v === '' || v == null || isNaN(v));
+const N = v => ok(v) ? `<span class="num">${nf.format(Math.round(v))}</span>` : '—';
+const EGP = v => ok(v) ? `<span class="num">${nf.format(Math.round(v))}</span> ج` : '—';
+const PCT = v => ok(v) ? `<span class="num">${Math.round(v * 100)}%</span>` : '—';
+const X = v => ok(v) ? `<span class="num">${(+v).toFixed(1)}x</span>` : '—';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const $ = id => document.getElementById(id);
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 
-Chart.defaults.font.family = 'Cairo, system-ui, sans-serif';
-Chart.defaults.color = '#5c463c';
-Chart.defaults.plugins.legend.position = 'bottom';
-Chart.defaults.maintainAspectRatio = false;
+const CHIPS = [['today','النهارده'],['7d','آخر 7 أيام'],['month','الشهر ده'],['prev','الشهر اللي فات'],['30d','آخر 30 يوم'],['all','من الأول']];
+let sel = { period: 'month' }, DATA = null, charts = {}, adTab = 'c';
 
-let DATA, period = 1;
-const PERIOD_NAMES = ['النهارده', 'الشهر ده', 'الشهر اللي فات', 'آخر 30 يوم', 'من الأول'];
+if (window.Chart) {
+  Chart.defaults.font.family = 'Cairo, system-ui, sans-serif';
+  Chart.defaults.color = '#5c463c';
+  Chart.defaults.plugins.legend.position = 'bottom';
+  Chart.defaults.maintainAspectRatio = false;
+}
 
-async function load() {
+/* ---------- dates & labels ---------- */
+function dmy(s) { return `${+s.slice(8)} ${MONTHS[+s.slice(5, 7) - 1]}`; }
+function rangeText(f, t) {
+  if (!f) return '';
+  if (f === t) return dmy(f) + ' ' + f.slice(0, 4);
+  if (f.slice(0, 7) === t.slice(0, 7)) return `${+f.slice(8)}–${+t.slice(8)} ${MONTHS[+f.slice(5, 7) - 1]}`;
+  return `${dmy(f)}${f.slice(0, 4) !== t.slice(0, 4) ? ' ' + f.slice(0, 4) : ''} – ${dmy(t)} ${t.slice(0, 4)}`;
+}
+function periodName() {
+  const r = DATA.range, c = CHIPS.find(x => x[0] === r.period);
+  return (c ? c[1] : 'الفترة') + ` (${rangeText(r.from, r.to)})`;
+}
+function hhmm(s) { if (!s) return '—'; return DATA && s.slice(0, 10) === DATA.range.today ? s.slice(11) : `${s.slice(11)} يوم ${dmy(s.slice(0, 10))}`; }
+function srcLine(...k) {
+  const S = DATA.sources || {}, parts = [];
+  if (k.includes('woo')) parts.push(`WooCommerce (آخر تحديث ${hhmm(S.orders)})`);
+  if (k.includes('meta')) parts.push(`Meta Ads (آخر تحديث ${hhmm(S.meta)})`);
+  return `<div class="src">المصدر: ${parts.join(' • ')}</div>`;
+}
+
+/* ---------- loading ---------- */
+function skeleton() {
+  $('main').innerHTML = `<div class="sec"><span class="sk" style="width:160px;height:22px;display:inline-block"></span></div>
+    <div class="cards">${'<div class="sk skcard"></div>'.repeat(3)}</div>
+    <div class="sec"><span class="sk" style="width:200px;height:22px;display:inline-block"></span></div>
+    <div class="cards">${'<div class="sk skcard"></div>'.repeat(6)}</div>
+    <div class="grid"><div class="sk" style="height:300px"></div><div class="sk" style="height:300px"></div></div>`;
+}
+function query() {
+  const q = new URLSearchParams(sel.from ? { from: sel.from, to: sel.to } : { period: sel.period });
+  const k = store.get('elh_key'); if (k) q.set('key', k);
+  return API + '?' + q.toString();
+}
+async function fetchData() {
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
   try {
-    const r = await fetch(API, { cache: 'no-store' });
-    DATA = await r.json();
-  } catch (e) {
-    document.getElementById('state').textContent = 'مقدرتش أجيب البيانات دلوقتي. جرّب تعمل ريفرش بعد شوية.';
-    return;
+    const r = await fetch(query(), { cache: 'no-store', signal: ctl.signal });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(timer); }
+}
+async function load() {
+  if (DATA) document.body.classList.add('busy'); else skeleton();
+  let d = null, err = null;
+  for (let attempt = 0; attempt < 2 && !d; attempt++) {
+    try { d = await fetchData(); } catch (e) { err = e; if (attempt === 0) await new Promise(r => setTimeout(r, 1500)); }
   }
-  document.getElementById('state').hidden = true;
-  document.getElementById('periodTitle').textContent = 'أرقام ' + PERIOD_NAMES[period];
-  document.getElementById('app').hidden = false;
-  document.getElementById('updated').textContent = 'آخر تحديث: ' + DATA.updated + ' (بتوقيت القاهرة)';
-  const p = document.getElementById('periods');
-  PERIOD_NAMES.forEach((n, i) => {
-    const b = document.createElement('button'); b.textContent = n; if (i === period) b.className = 'on';
-    b.onclick = () => { period = i; [...p.children].forEach((x, j) => x.className = j === i ? 'on' : ''); renderKpis(); document.getElementById('periodTitle').textContent = 'أرقام ' + PERIOD_NAMES[i]; };
-    p.appendChild(b);
-  });
-  renderToday(); renderKpis(); renderInsights(); renderCharts(); renderCampaigns();
-  document.getElementById('activeOnly').onchange = renderCampaigns;
-  document.querySelectorAll('#adTabs button').forEach(b => b.onclick = () => { adTab = b.dataset.t; document.querySelectorAll('#adTabs button').forEach(x => x.className = x === b ? 'on' : ''); renderCampaigns(); });
+  document.body.classList.remove('busy');
+  if (!d) {
+    $('main').innerHTML = `<div class="msg">${err && err.name === 'AbortError' ? 'البيانات اتأخرت أكتر من 20 ثانية.' : 'مقدرتش أجيب البيانات دلوقتي.'}<br>
+      <button id="retry">حاول تاني</button></div>`;
+    $('retry').onclick = load; DATA = null; return;
+  }
+  if (d.auth === false) return askKey(!!store.get('elh_key'));
+  DATA = d; render();
+}
+function askKey(wrong) {
+  $('main').innerHTML = `<form class="msg" id="keyForm">الصفحة دي محمية. اكتب الباسكود عشان تشوف الأرقام.<br><br>
+    <input id="keyIn" type="password" autocomplete="current-password" required>
+    ${wrong ? '<div class="note" style="color:var(--bad)">الباسكود غلط، جرّب تاني.</div>' : ''}<br><button>دخول</button></form>`;
+  $('keyForm').onsubmit = e => { e.preventDefault(); store.set('elh_key', $('keyIn').value.trim()); load(); };
 }
 
-function delta(a, b) {
-  if (!b) return a ? '<span class="up">جديد</span>' : '<span class="flat">—</span>';
+/* ---------- filters ---------- */
+function buildFilters() {
+  $('chips').innerHTML = CHIPS.map(([k, t]) => `<button class="chip" data-p="${k}">${t}</button>`).join('');
+  $('chips').querySelectorAll('.chip').forEach(b => b.onclick = () => { sel = { period: b.dataset.p }; markChips(); load(); });
+  $('dGo').onclick = () => {
+    const f = $('dFrom').value, t = $('dTo').value; if (!f || !t) return;
+    sel = f <= t ? { from: f, to: t } : { from: t, to: f }; markChips(); load();
+  };
+  markChips();
+}
+function markChips() { $('chips').querySelectorAll('.chip').forEach(b => b.classList.toggle('on', !sel.from && b.dataset.p === sel.period)); }
+
+/* ---------- render ---------- */
+function delta(a, b, mode, inverse) {
+  const h = delta0(a, b, mode); return inverse ? h.replace(/class="up/g, 'class="TMP').replace(/class="down/g, 'class="up').replace(/class="TMP/g, 'class="down') : h;
+}
+function delta0(a, b, mode) {
+  if (!ok(a) || !ok(b)) return '<span class="flat">مقارنة غير متاحة</span>';
+  if (mode === 'pp') { const p = Math.round((a - b) * 100); return p > 0 ? `<span class="up num">▲ ${p} نقطة</span>` : p < 0 ? `<span class="down num">▼ ${-p} نقطة</span>` : '<span class="flat">بدون تغيير</span>'; }
+  if (!b) return a ? '<span class="flat">مقارنة غير متاحة (الفترة اللي فاتت صفر)</span>' : '<span class="flat">0</span>';
   const p = Math.round((a - b) / b * 100);
-  return p > 0 ? `<span class="up">▲ ${p}%</span>` : p < 0 ? `<span class="down">▼ ${Math.abs(p)}%</span>` : '<span class="flat">0%</span>';
+  return p > 0 ? `<span class="up num">▲ ${p}%</span>` : p < 0 ? `<span class="down num">▼ ${-p}%</span>` : '<span class="flat num">0%</span>';
+}
+function render() {
+  const r = DATA.range;
+  $('updated').textContent = 'آخر تحديث للبيانات: ' + hhmm(DATA.updated) + ' (بتوقيت القاهرة)';
+  $('rangeLabel').textContent = 'الفترة المعروضة: ' + rangeText(r.from, r.to) + (r.prevFrom ? ' • بتتقارن بـ ' + rangeText(r.prevFrom, r.prevTo) : '');
+  $('dFrom').value = r.from; $('dTo').value = r.to; $('dFrom').min = $('dTo').min = r.firstDay; $('dFrom').max = $('dTo').max = r.today;
+  Object.values(charts).forEach(c => c.destroy()); charts = {};
+  $('main').innerHTML = `
+    <div id="todayBox"></div>
+    <div class="sec">أرقام ${esc(periodName())}<small>${r.prevFrom ? 'المقارنة بـ ' + rangeText(r.prevFrom, r.prevTo) : ''}</small></div>
+    <section class="cards" id="kpis"></section>${srcLine('woo', 'meta')}
+    <div class="grid">
+      <div class="card wide"><h2>أهم الملاحظات</h2><div id="insights"></div>${srcLine('woo', 'meta')}</div>
+      <div class="card"><h2>المبيعات مقابل صرف الإعلانات — يوم بيوم</h2><div class="chart"><canvas id="cDaily"></canvas></div>${srcLine('woo', 'meta')}</div>
+      <div class="card"><h2>المبيعات وعدد الطلبات بالشهر</h2><div class="chart"><canvas id="cMonthly"></canvas></div><div class="note" id="monthNote"></div>${srcLine('woo')}</div>
+      <div class="card wide"><h2>الإعلانات (ميتا) — ${esc(periodName())}</h2>
+        <div class="tabs" id="adTabs"><button data-t="c">الحملات</button><button data-t="s">مجموعات الإعلانات</button><button data-t="a">الإعلانات</button></div>
+        <div class="tbl-wrap adtable"><table id="tAds"></table></div><div class="adcards" id="cAds"></div><div class="note" id="adNote"></div>${srcLine('woo', 'meta')}</div>
+      <div class="card wide"><h2>المنتجات والعروض</h2><div class="tbl-wrap"><table id="tProducts"></table></div>${srcLine('woo')}</div>
+      <div class="card"><h2>الطلبات حسب المصدر</h2><div class="chart"><canvas id="cChannels"></canvas></div>${srcLine('woo')}</div>
+      <div class="card"><h2>الطلبات حسب الساعة</h2><div class="chart"><canvas id="cHours"></canvas></div>${srcLine('woo')}</div>
+      <div class="card"><h2>الطلبات حسب أيام الأسبوع</h2><div class="chart"><canvas id="cWeek"></canvas></div>${srcLine('woo')}</div>
+      <div class="card"><h2>حالات الطلبات</h2><div class="chart"><canvas id="cStatus"></canvas></div>${srcLine('woo')}</div>
+      <div class="card"><h2>المحافظات</h2><div class="chart"><canvas id="cGov"></canvas></div><div class="note" id="govNote"></div>${srcLine('woo')}</div>
+    </div>`;
+  renderToday(); renderKpis(); renderInsights(); renderCharts(); renderProducts(); renderAds();
+  $('adTabs').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.t === adTab); b.onclick = () => { adTab = b.dataset.t; $('adTabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); renderAds(); }; });
 }
 
+function compareToday(cur, other, name) {
+  if (other.salesSoFar > 0) return `مقابل ${name} لنفس الساعة (${EGP(other.salesSoFar)}): ${delta(cur, other.salesSoFar)}`;
+  if (other.sales > 0) return `مقابل إجمالي ${name} كله (${EGP(other.sales)}): ${delta(cur, other.sales)}`;
+  return `مقابل ${name}: <span class="flat">مقارنة غير متاحة</span>`;
+}
 function renderToday() {
-  const L = DATA.live; if (!L) { document.getElementById('todayTitle').hidden = true; return; }
+  const L = DATA.live; if (!L) return;
   const t = L.days.today, y = L.days.yesterday, w = L.days.lastWeek, M = L.month;
-  document.getElementById('todayTitle').textContent = `النهارده لحد الساعة ${L.now}`;
-  const cpo = t.orders && t.spend ? egp(t.spend / t.orders) : '—';
   const prog = M.target ? Math.min(100, Math.round(M.progress * 100)) : 0;
-  document.getElementById('today').innerHTML = `
-    <div class="tcard"><div class="l">مبيعات النهارده</div><div class="v">${egp(t.sales)}</div>
-      <div class="sub">${t.orders} طلب</div>
-      <div class="cmp"><span>مقابل امبارح لنفس الساعة (${egp(y.salesSoFar)}): ${delta(t.sales, y.salesSoFar)}</span></div>
-      <div class="cmp"><span>مقابل نفس اليوم الأسبوع اللي فات (${egp(w.salesSoFar)}): ${delta(t.sales, w.salesSoFar)}</span></div></div>
-    <div class="tcard"><div class="l">إعلانات النهارده</div><div class="v">${egp(t.spend)}</div>
-      <div class="sub">تكلفة الطلب: ${cpo}</div>
-      <div class="cmp"><span>امبارح كله: ${y.orders} طلب • ${egp(y.sales)} • صرف ${egp(y.spend)}</span></div>
-      <div class="cmp"><span>صرف ميتا بيتحدّث كل 3 ساعات</span></div></div>
-    <div class="tcard"><div class="l">هدف الشهر ${M.target ? '(' + egp(M.target) + ')' : ''}</div>
-      <div class="v">${M.target ? prog + '%' : egp(M.sales)}</div>
+  $('todayBox').innerHTML = `<div class="sec">النهارده لحد الساعة <span class="num">${L.now}</span></div>
+  <section class="cards">
+    <div class="tcard"><div class="l">مبيعات النهارده</div><div class="v">${EGP(t.sales)}</div>
+      <div class="sub">${N(t.orders)} طلب</div>
+      <div class="cmp">${compareToday(t.sales, y, 'امبارح')}</div>
+      <div class="cmp">${compareToday(t.sales, w, 'نفس اليوم الأسبوع اللي فات')}</div></div>
+    <div class="tcard"><div class="l">إعلانات النهارده</div><div class="v">${EGP(t.spend)}</div>
+      <div class="sub">صرف ÷ طلبات النهارده: ${t.orders && t.spend ? EGP(t.spend / t.orders) : '—'}</div>
+      <div class="cmp">امبارح كله: ${N(y.orders)} طلب • ${EGP(y.sales)} • صرف ${EGP(y.spend)}</div>
+      <div class="cmp">صرف ميتا بيتحدّث كل 3 ساعات</div></div>
+    <div class="tcard"><div class="l">هدف الشهر ${M.target ? '(' + EGP(M.target) + ')' : '(مش متحدد)'}</div>
+      <div class="v">${M.target ? `<span class="num">${prog}%</span>` : EGP(M.sales)}</div>
       ${M.target ? `<div class="bar"><i style="width:${prog}%"></i></div>` : ''}
-      <div class="sub">اتحقق ${egp(M.sales)} من ${M.orders} طلب • يوم ${M.dayOfMonth} من ${M.daysInMonth}</div>
-      <div class="cmp"><span>المتوقع آخر الشهر بالمعدل الحالي: <b>${egp(M.projected)}</b></span></div>
-      ${M.target ? `<div class="cmp"><span>محتاج ${egp(M.neededPerDay)} في اليوم (المعدل دلوقتي ${egp(M.avgPerDay)})</span></div>` : ''}</div>`;
-}
-
-function todayRow() {
-  const t = DATA.live && DATA.live.days && DATA.live.days.today;
-  if (!t) return ['', 0, 0, '', '', '', '', '', '', ''];
-  return ['', t.orders, t.sales, t.orders ? t.sales / t.orders : '', '', '', '', t.spend || '', t.spend ? t.sales / t.spend : '', t.spend && t.orders ? t.spend / t.orders : ''];
+      <div class="sub">اتحقق ${EGP(M.sales)} من ${N(M.orders)} طلب في <span class="num">${M.dayOfMonth}</span> يوم (من <span class="num">${M.daysInMonth}</span>)</div>
+      <div class="cmp">المتوسط ${EGP(M.avgPerDay)} في اليوم ← المتوقع آخر الشهر <b>${EGP(M.projected)}</b></div>
+      ${M.target ? `<div class="cmp">محتاج ${EGP(M.neededPerDay)} في اليوم في الـ <span class="num">${M.daysLeft}</span> يوم الباقيين</div>` : ''}
+      <div class="cmp">${M.setBy ? 'الهدف حدده: ' + esc(M.setBy) : 'الهدف من تاب Settings في الشيت'}</div></div>
+  </section>${srcLine('woo', 'meta')}`;
 }
 
 function renderKpis() {
-  const r = period === 0 ? todayRow() : DATA.kpis.rows[period - 1];
-  const [, orders, sales, aov, deliv, cancel, repeat, spend, roas, cpo] = r;
-  const cards = [
-    ['المبيعات', egp(sales), orders + ' طلب'],
-    ['متوسط الطلب', egp(aov), ''],
-    ['صرف الإعلانات', egp(spend), ''],
-    ['ROAS', roas === '' ? '—' : (+roas).toFixed(1) + 'x', 'كل جنيه إعلانات جاب كام'],
-    ['تكلفة الطلب', egp(cpo), 'صرف ÷ طلبات'],
-    ['نسبة التسليم', pct(deliv), 'من الطلبات اللي اتقفلت'],
-    ['نسبة الإلغاء', pct(cancel), ''],
-    ['عملاء متكررين', pct(repeat), 'من الطلبات'],
-  ];
-  document.getElementById('kpis').innerHTML = cards.map(c =>
-    `<div class="kpi"><div class="l">${c[0]}</div><div class="v">${c[1]}</div><div class="s">${c[2]}</div></div>`).join('');
+  const k = DATA.kpi, p = DATA.prev || {}, per = periodName();
+  const card = (l, v, s, cmp, extra) => `<div class="kpi"><div class="l">${l}</div>${v}${s ? `<div class="s">${s}</div>` : ''}${extra || ''}${cmp !== undefined ? `<div class="cmp">${cmp}</div>` : ''}</div>`;
+  const cmp = (a, b, mode, inv) => DATA.prev ? delta(a, b, mode, inv) : '<span class="flat">مقارنة غير متاحة</span>';
+  $('kpis').innerHTML = [
+    card('المبيعات', `<div class="v">${EGP(k.sales)}</div>`, `${N(k.orders)} طلب`, cmp(k.sales, p.sales)),
+    card('متوسط الطلب', `<div class="v">${EGP(k.aov)}</div>`, '', cmp(k.aov, p.aov)),
+    card('صرف الإعلانات', `<div class="v">${EGP(k.spend)}</div>`, '', cmp(k.spend, p.spend)),
+    card('ROAS الإعلانات', `<div class="split"><div><div class="v">${X(k.roasAds)}</div><div class="s">مبيعات الحملات ÷ صرفها</div></div>
+        <div><div class="v2">${X(k.roasStore)}</div><div class="s">مبيعات المتجر ÷ الصرف</div></div></div>`, '',
+      cmp(k.roasAds, p.roasAds),
+      `<div class="meta"><span>مبيعات مش منسوبة لإعلان: ${PCT(k.unattrShare)}</span><span>طلبات منسوبة: ${N(k.attrOrders)} من ${N(k.orders)}</span></div>`),
+    card('تكلفة الطلب', `<div class="split"><div><div class="v">${EGP(k.cpoAds)}</div><div class="s">صرف الحملات ÷ طلباتها</div></div>
+        <div><div class="v2">${EGP(k.cpoStore)}</div><div class="s">الصرف ÷ كل الطلبات</div></div></div>`, '',
+      cmp(k.cpoAds, p.cpoAds, '', true),
+      `<div class="meta"><span>طلبات منسوبة: ${N(k.attrOrders)} من ${N(k.orders)}</span></div>`),
+    card('نسبة التسليم', `<div class="v">${PCT(k.deliveryRate)}</div>`, `${N(k.delivered)} مسلّم ÷ ${N(k.closed)} (مسلّم + ملغي + فشل)`, cmp(k.deliveryRate, p.deliveryRate, 'pp')),
+    card('نسبة الإلغاء والفشل', `<div class="v">${PCT(k.cancelRate)}</div>`, `(${N(k.cancelled)} ملغي + ${N(k.failed)} فشل) ÷ ${N(k.closed)}`, cmp(k.cancelRate, p.cancelRate, 'pp', true)),
+    card(`عملاء متكررين — ${esc(per)}`, `<div class="v">${PCT(k.repeatRate)}</div>`, `${N(k.repeat)} من ${N(k.orders)} طلب كانوا من عملاء طلبوا قبل كده`, cmp(k.repeatRate, p.repeatRate, 'pp')),
+  ].join('');
 }
 
+/* ---------- insights (top 3 with tags, rest folded) ---------- */
 function renderInsights() {
-  const k = DATA.kpis.rows, m = k[0], last = k[1], all = k[3];
-  const out = [];
-  const ch = DATA.channels.rows, chTot = ch.reduce((a, r) => a + r[1], 0);
-  const meta = ch.filter(r => /Meta|Instagram/.test(r[0])).reduce((a, r) => a + r[1], 0);
-  if (chTot) out.push(`ميتا (فيسبوك + إنستجرام) جابت ${Math.round(meta / chTot * 100)}% من الطلبات، يعني الإعلانات هي المصدر الأساسي للبيع.`);
-  if (all[8] !== '') out.push(`من أول ما بدأنا: كل جنيه اتصرف على إعلانات ميتا جاب حوالي ${(+all[8]).toFixed(1)} جنيه مبيعات، وتكلفة الطلب ${egp(all[9])}.`);
-  if (m[4] !== '' && last[4] !== '') out.push(`نسبة التسليم الشهر ده ${pct(m[4])} مقابل ${pct(last[4])} الشهر اللي فات.`);
-  out.push(`العملاء المتكررين ${pct(all[6])} بس من الطلبات. دي أكبر فرصة: متابعة العميل بعد الطلب الأول (واتساب/عرض خاص) ممكن تزوّد المبيعات من غير صرف إعلانات زيادة.`);
-  const top = DATA.products.rows[0]; if (top) out.push(`أكتر منتج مبيعًا: ${top[0]} (${egp(top[1])}).`);
-  const camps = DATA.campaigns.rows.filter(r => +r[2] > 0).sort((a, b) => (+b[5] || 0) - (+a[5] || 0));
-  if (camps.length) out.push(`أعلى ROAS في آخر 30 يوم: «${camps[0][0]}» (${(+camps[0][5]).toFixed(1)}x من ${egp(camps[0][2])} صرف).`);
-  const losing = camps.filter(r => r[5] !== '' && +r[5] < 1);
-  if (losing.length) out.push(`فيه ${losing.length} حملة ROAS بتاعها أقل من 1 في آخر 30 يوم (بتخسر): ${losing.map(r => '«' + r[0] + '»').join('، ')}.`);
-  const ads = (DATA.ads && DATA.ads.rows) || [];
-  const tired = ads.filter(r => /تعبان/.test(r[18] || ''));
-  if (tired.length) out.push(`فيه ${tired.length} إعلان شغال ظاهر لنفس الناس كتير والضغطات قلّت (تعبان): ${tired.slice(0, 3).map(r => '«' + r[0] + '»').join('، ')}. جهّز تصميم جديد ليه.`);
-  const bestAd = ads.filter(r => +r[3] >= 200 && r[6] !== '').sort((a, b) => b[6] - a[6])[0];
-  const unk = ads.filter(r => /غير محدد/.test(r[0] || '')).reduce((a, r) => a + (+r[4] || 0), 0);
-  if (unk) out.push(`${unk} طلب في آخر 30 يوم معروف جايين من أنهي مجموعة إعلانية بس مش معروف من أنهي إعلان، لأن رابط الإعلان بيبعت اسم المجموعة بدل اسم الإعلان. خلّي معلمات الرابط: utm_content={{ad.name}} و utm_term={{adset.id}}.`);
-  if (bestAd) out.push(`أحسن إعلان في آخر 30 يوم: «${bestAd[0]}» (ROAS ${(+bestAd[6]).toFixed(1)}x، تكلفة الطلب ${egp(bestAd[7])}).`);
-  const wk = [...DATA.weekdays.rows].sort((a, b) => b[1] - a[1]);
-  if (wk.length) out.push(`أكتر أيام طلبات: ${wk[0][0]} و${wk[1][0]}، وأقلها ${wk[wk.length - 1][0]}.`);
-  document.getElementById('insights').innerHTML = out.map(t => `<li>${t}</li>`).join('');
+  const k = DATA.kpi, p = DATA.prev, out = [];
+  const add = (w, tag, text) => out.push({ w, tag, text });
+  const TAG = { money: 'فلوس', opp: 'فرصة', risk: 'خطر' };
+  const camps = DATA.campaigns.filter(c => !c.unknown), ads = DATA.ads;
+  const wasted = DATA.adsets.filter(s => s.spend >= 150 && s.orders === 0);
+  if (wasted.length) { const sum = wasted.reduce((a, s) => a + s.spend, 0); add(40 + sum / 50, 'money', `${EGP(sum)} اتصرفوا على ${wasted.length} مجموعة إعلانية من غير ولا طلب: ${wasted.slice(0, 3).map(s => '«' + esc(s.name) + '»').join('، ')}. راجعها أو وقّفها.`); }
+  const losing = camps.filter(c => c.spend >= 200 && ok(c.roas) && c.roas < 1);
+  if (losing.length) add(80, 'money', `${losing.length} حملة ROAS بتاعها أقل من 1 (بتخسر): ${losing.map(c => '«' + esc(c.name) + '»').join('، ')}.`);
+  const best = DATA.adsets.filter(s => s.spend >= 200 && ok(s.roas)).sort((a, b) => b.roas - a.roas)[0];
+  if (best) add(60, 'opp', `أحسن مجموعة إعلانية: «${esc(best.name)}» — ROAS ${X(best.roas)} وتكلفة الطلب ${EGP(best.cpo)}. زوّد ميزانيتها بالتدريج (حوالي 20% كل يومين).`);
+  if (p && ok(k.roasAds) && ok(p.roasAds) && Math.abs(k.roasAds - p.roasAds) / p.roasAds > 0.15)
+    add(55, 'money', `ROAS الإعلانات ${X(k.roasAds)} مقابل ${X(p.roasAds)} في ${rangeText(DATA.range.prevFrom, DATA.range.prevTo)} (${delta(k.roasAds, p.roasAds)}).`);
+  if (ok(k.cancelRate) && k.closed >= 10 && k.cancelRate > 0.15)
+    add(50 + k.cancelRate * 100, 'risk', `${PCT(k.cancelRate)} من الطلبات المقفولة اتلغت أو فشلت (${N(k.cancelled + k.failed)} من ${N(k.closed)}). تأكيد الطلب بالتليفون قبل الشحن بيقلّل ده.`);
+  const tired = ads.filter(a => /تعبان/.test(a.verdict || ''));
+  if (tired.length) add(58, 'risk', `${tired.length} إعلان الناس زهقت منه (التكرار عالي والضغطات قلّت): ${tired.slice(0, 3).map(a => '«' + esc(a.name) + '»').join('، ')}. جهّز تصميم جديد.`);
+  const unk = ads.filter(a => a.unknown).reduce((s, a) => s + a.orders, 0);
+  if (unk) add(35, 'risk', `${N(unk)} طلب معروف مجموعتهم الإعلانية بس مش معروف إعلانهم، لأن الرابط بيبعت اسم المجموعة. خلّي معلمات الرابط: utm_content={{ad.name}} و utm_term={{adset.id}}.`);
+  if (ok(k.unattrShare) && k.unattrShare > 0.25) add(30, 'risk', `${PCT(k.unattrShare)} من المبيعات مش منسوبة لأي حملة، فالـ ROAS الحقيقي للإعلانات ممكن يكون أعلى من ${X(k.roasAds)}.`);
+  if (ok(k.repeatRate) && k.orders >= 10) add(32, 'opp', `العملاء المتكررين ${PCT(k.repeatRate)} بس من الطلبات. رسالة واتساب أو عرض للعميل بعد أول طلب ممكن تزوّد البيع من غير صرف إعلانات.`);
+  const top = DATA.products.rows[0];
+  if (top) add(20, 'opp', `أكتر منتج مبيعًا: «${esc(top.name)}» — ${PCT(top.share)} من مبيعات المنتجات (${EGP(top.sales)}).`);
+  const hrs = [...DATA.hours].sort((a, b) => b[1] - a[1]);
+  if (hrs[0] && hrs[0][1] >= 3) add(15, 'opp', `أكتر ساعات بتيجي فيها طلبات: <span class="num">${hrs[0][0]}:00</span> و<span class="num">${hrs[1][0]}:00</span>. خلّي الرد على الرسائل سريع في الأوقات دي.`);
+  out.sort((a, b) => b.w - a.w);
+  const li = x => `<li><span class="tag ${x.tag}">${TAG[x.tag]}</span><span>${x.text}</span></li>`;
+  $('insights').innerHTML = out.length ? `<ul class="insights">${out.slice(0, 3).map(li).join('')}</ul>` +
+    (out.length > 3 ? `<details class="more"><summary>كل الملاحظات (${out.length})</summary><ul class="insights">${out.slice(3).map(li).join('')}</ul></details>` : '')
+    : '<div class="note">مفيش ملاحظات للفترة دي.</div>';
 }
 
-function bar(id, labels, values, opts = {}) {
-  return new Chart(document.getElementById(id), {
-    type: 'bar',
-    data: { labels, datasets: [{ data: values, backgroundColor: opts.color || C.brand, borderRadius: 4, label: opts.label || '' }] },
-    options: { indexAxis: opts.horizontal ? 'y' : 'x', plugins: { legend: { display: false } },
-      scales: { x: { grid: { display: !opts.horizontal ? false : true } }, y: { grid: { display: opts.horizontal ? false : true } } } }
-  });
+/* ---------- charts ---------- */
+function mk(id, cfg) { if (!window.Chart) return; charts[id] = new Chart($(id), cfg); }
+function bar(id, labels, values, o = {}) {
+  mk(id, { type: 'bar', data: { labels, datasets: [{ data: values, backgroundColor: o.color || C.brand, borderRadius: 4 }] },
+    options: { indexAxis: o.horizontal ? 'y' : 'x', plugins: { legend: { display: false } }, scales: { x: { grid: { display: !!o.horizontal } }, y: { grid: { display: !o.horizontal } } } } });
 }
-
 function renderCharts() {
-  const mo = DATA.monthly.rows;
-  new Chart(document.getElementById('cMonthly'), {
-    data: { labels: mo.map(r => r[0]), datasets: [
-      { type: 'bar', label: 'المبيعات (ج)', data: mo.map(r => r[2]), backgroundColor: C.brand, borderRadius: 4, yAxisID: 'y' },
+  const d = DATA.daily;
+  mk('cDaily', { data: { labels: d.map(r => `${+r[0].slice(8)}/${+r[0].slice(5, 7)}`), datasets: [
+      { type: 'line', label: 'المبيعات (ج)', data: d.map(r => r[2]), borderColor: C.brand, backgroundColor: 'rgba(181,70,43,.12)', fill: true, tension: .3, pointRadius: d.length > 40 ? 0 : 2, yAxisID: 'y' },
+      { type: 'line', label: 'صرف الإعلانات (ج) — المحور الشمال', data: d.map(r => r[3]), borderColor: C.slate, backgroundColor: C.slate, tension: .3, pointRadius: d.length > 40 ? 0 : 2, yAxisID: 'y1' } ] },
+    options: { interaction: { mode: 'index', intersect: false },
+      scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 10 } },
+        y: { position: 'right', beginAtZero: true, title: { display: true, text: 'المبيعات' } },
+        y1: { position: 'left', beginAtZero: true, grid: { display: false }, title: { display: true, text: 'الصرف' } } } } });
+
+  const mo = DATA.monthly, today = DATA.range.today, cur = today.slice(0, 7);
+  const dim = new Date(+cur.slice(0, 4), +cur.slice(5, 7), 0).getDate(), partial = +today.slice(8) < dim;
+  const lab = mo.map(r => { const n = MONTHS[+r[0].slice(5, 7) - 1] + ' ' + r[0].slice(2, 4); return r[0] === cur && partial ? `${n} (لحد ${+today.slice(8)}/${+today.slice(5, 7)})` : n; });
+  mk('cMonthly', { data: { labels: lab, datasets: [
+      { type: 'bar', label: 'المبيعات (ج)', data: mo.map(r => r[2]), backgroundColor: mo.map(r => r[0] === cur && partial ? 'rgba(181,70,43,.35)' : C.brand),
+        borderColor: C.brand, borderWidth: mo.map(r => r[0] === cur && partial ? 2 : 0), borderDash: [4, 3], borderRadius: 4, yAxisID: 'y' },
       { type: 'line', label: 'الطلبات', data: mo.map(r => r[1]), borderColor: C.slate, backgroundColor: C.slate, tension: .3, yAxisID: 'y1' } ] },
-    options: { scales: { y: { position: 'right' }, y1: { position: 'left', grid: { display: false } }, x: { grid: { display: false } } } }
-  });
-  const d = DATA.daily.rows;
-  new Chart(document.getElementById('cDaily'), {
-    data: { labels: d.map(r => String(r[0]).slice(5)), datasets: [
-      { type: 'line', label: 'المبيعات (ج)', data: d.map(r => r[2]), borderColor: C.brand, backgroundColor: 'rgba(181,70,43,.12)', fill: true, tension: .3, pointRadius: 0 },
-      { type: 'line', label: 'صرف الإعلانات (ج)', data: d.map(r => Math.round(r[3])), borderColor: C.slate, tension: .3, pointRadius: 0 } ] },
-    options: { interaction: { mode: 'index', intersect: false }, scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 10 } } } }
-  });
-  const ch = DATA.channels.rows;
-  new Chart(document.getElementById('cChannels'), { type: 'doughnut',
-    data: { labels: ch.map(r => r[0]), datasets: [{ data: ch.map(r => r[1]), backgroundColor: PALETTE, borderWidth: 2, borderColor: '#fff' }] },
-    options: { cutout: '58%' } });
-  const pr = DATA.products.rows;
-  bar('cProducts', pr.map(r => r[0].length > 26 ? r[0].slice(0, 25) + '…' : r[0]), pr.map(r => r[1]), { horizontal: true });
-  const h = DATA.hours.rows;
-  bar('cHours', h.map((r, i) => i + ':00'), h.map(r => r[1]), { color: C.accent });
-  const w = DATA.weekdays.rows;
-  bar('cWeek', w.map(r => r[0]), w.map(r => r[1]), { color: C.slate });
-  const st = DATA.statuses.rows;
-  new Chart(document.getElementById('cStatus'), { type: 'doughnut',
-    data: { labels: st.map(r => r[0]), datasets: [{ data: st.map(r => r[1]), backgroundColor: [C.green, C.brand, C.sand, C.accent, C.slate], borderWidth: 2, borderColor: '#fff' }] },
-    options: { cutout: '58%' } });
-  const g = DATA.governorates.rows;
-  bar('cGov', g.map(r => r[0]), g.map(r => r[1]), { horizontal: true, color: C.accent });
+    options: { scales: { y: { position: 'right' }, y1: { position: 'left', grid: { display: false } }, x: { grid: { display: false } } } } });
+  $('monthNote').textContent = partial ? `${MONTHS[+cur.slice(5, 7) - 1]} لسه مخلصش (لحد يوم ${+today.slice(8)} من ${dim})، فالعمود الفاتح مش معناه إن البيع وقع.` : '';
+
+  const ch = DATA.channels;
+  mk('cChannels', { type: 'doughnut', data: { labels: ch.map(r => r[0]), datasets: [{ data: ch.map(r => r[1]), backgroundColor: PALETTE, borderWidth: 2, borderColor: '#fff' }] }, options: { cutout: '58%' } });
+  bar('cHours', DATA.hours.map(r => r[0] + ':00'), DATA.hours.map(r => r[1]), { color: C.accent });
+  bar('cWeek', DATA.weekdays.map(r => r[0]), DATA.weekdays.map(r => r[1]), { color: C.slate });
+  const st = DATA.statuses;
+  mk('cStatus', { type: 'doughnut', data: { labels: st.map(r => r[0]), datasets: [{ data: st.map(r => r[1]), backgroundColor: [C.green, C.brand, C.sand, C.accent, C.slate, C.dark], borderWidth: 2, borderColor: '#fff' }] }, options: { cutout: '58%' } });
+  const g = DATA.governorates;
+  bar('cGov', g.rows.map(r => r[0]), g.rows.map(r => r[1]), { horizontal: true, color: C.accent });
+  $('govNote').innerHTML = g.unknown ? `مش متاح: ${N(g.unknown)} من ${N(g.total)} طلب (${PCT(g.unknown / g.total)}) مفيهمش محافظة، ومش داخلين في الشارت.` : '';
 }
 
-function roasPill(v) {
-  if (v === '' || v == null) return '<span class="pill m">—</span>';
-  const n = +v, cls = n < 1 ? 'b' : n >= 3 ? 'g' : 'm';
-  return `<span class="pill ${cls}">${n.toFixed(1)}x</span>`;
+/* ---------- products ---------- */
+function renderProducts() {
+  const P = DATA.products, max = Math.max(...P.rows.map(r => r.share), 0.01);
+  const shareCell = s => `<td class="n"><div class="share"><i style="width:${Math.round(s / max * 60)}px"></i>${PCT(s)}</div></td>`;
+  const rows = P.rows.map(r => `<tr><td class="name"><b>${esc(r.name)}</b></td><td class="n">${N(r.qty)}</td><td class="n">${EGP(r.sales)}</td>${shareCell(r.share)}</tr>` +
+    r.variants.map(v => `<tr class="var"><td class="name">↳ ${esc(v.name)}</td><td class="n">${N(v.qty)}</td><td class="n">${EGP(v.sales)}</td>${shareCell(v.share)}</tr>`).join('')).join('');
+  $('tProducts').innerHTML = `<thead><tr><th>المنتج / العرض</th><th>القطع</th><th>المبيعات</th><th>% من إجمالي المبيعات</th></tr></thead><tbody>${rows || '<tr><td colspan="4">مفيش مبيعات في الفترة دي</td></tr>'}</tbody>`;
 }
 
-let adTab = 'c';
-function tagFor(v) {
-  if (!v) return '';
-  const cls = /تعبان|وقف/.test(v) ? (/تعبان/.test(v) ? 'bad' : '') : /ضعيفة/.test(v) ? 'warn' : 'ok';
-  return `<span class="tag ${cls}">${v}</span>`;
+/* ---------- ads (table on desktop, cards on mobile) ---------- */
+function roasPill(v) { if (!ok(v)) return '<span class="pill m">—</span>'; const n = +v; return `<span class="pill ${n < 1 ? 'b' : n >= 3 ? 'g' : 'm'} num">${n.toFixed(1)}x</span>`; }
+function verdictTag(v) { if (!v) return ''; const c = /تعبان/.test(v) ? 'bad' : /ضعيفة/.test(v) ? 'warn' : /وقف/.test(v) ? 'm' : 'ok'; return `<span class="tag ${c}">${esc(v)}</span>`; }
+function renderAds() {
+  const isAd = adTab === 'a', src = adTab === 'c' ? DATA.campaigns : adTab === 's' ? DATA.adsets : DATA.ads;
+  const first = adTab === 'c' ? 'الحملة' : adTab === 's' ? 'مجموعة الإعلانات' : 'الإعلان';
+  const head = [first].concat(adTab === 'c' ? [] : [adTab === 's' ? 'الحملة' : 'المجموعة'], ['الصرف', 'الطلبات', 'المبيعات', 'ROAS', 'تكلفة الطلب', 'CTR %', 'آخر يوم صرف'], isAd ? ['تكرار 7 أيام', 'التقييم'] : []);
+  const rows = src.map(r => `<tr><td class="name">${esc(r.name)}</td>${adTab === 'c' ? '' : `<td class="name">${esc(r.parent)}</td>`}
+    <td class="n">${N(r.spend)}</td><td class="n">${N(r.orders)}</td><td class="n">${N(r.sales)}</td><td>${roasPill(r.roas)}</td><td class="n">${N(r.cpo)}</td>
+    <td class="n">${ok(r.ctr) ? `<span class="num">${r.ctr}</span>` : '—'}</td><td class="n"><span class="num">${r.last || '—'}</span></td>
+    ${isAd ? `<td class="n">${ok(r.freq7) ? `<span class="num">${r.freq7}</span>` : '—'}</td><td>${verdictTag(r.verdict)}</td>` : ''}</tr>`).join('');
+  $('tAds').innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows || `<tr><td colspan="${head.length}">مفيش صرف أو طلبات في الفترة دي</td></tr>`}</tbody>`;
+  $('cAds').innerHTML = src.map(r => `<div class="adcard"><div class="t">${esc(r.name)} ${isAd ? verdictTag(r.verdict) : ''}</div>${r.parent ? `<div class="p">${esc(r.parent)}</div>` : ''}
+    <div class="m4"><div><b>${N(r.spend)}</b><span>الصرف (ج)</span></div><div><b>${N(r.orders)}</b><span>الطلبات</span></div><div><b>${roasPill(r.roas)}</b><span>ROAS</span></div><div><b>${N(r.cpo)}</b><span>تكلفة الطلب</span></div></div>
+    <details><summary>تفاصيل</summary><dl><dt>المبيعات</dt><dd>${EGP(r.sales)}</dd><dt>CTR</dt><dd>${ok(r.ctr) ? `<span class="num">${r.ctr}%</span>` : '—'}</dd>
+      <dt>آخر يوم صرف</dt><dd><span class="num">${r.last || '—'}</span></dd>${isAd ? `<dt>تكرار 7 أيام</dt><dd>${ok(r.freq7) ? `<span class="num">${r.freq7}</span>` : '—'}</dd>` : ''}</dl></details></div>`).join('') || '<div class="note">مفيش صرف أو طلبات في الفترة دي</div>';
+  $('adNote').textContent = isAd ? 'الطلبات بتتربط بالإعلان من اسمه في رابط الإعلان. سطر «غير محدد» = طلبات معروف مجموعتها بس الرابط مبعتش اسم الإعلان.' : 'الأرقام للفترة المختارة بس. الطلبات بتتربط بالحملة من رابط الإعلان (utm).';
 }
-function renderCampaigns() {
-  const only = document.getElementById('activeOnly').checked;
-  let head, rows, note = '';
-  if (adTab === 'c') {
-    head = ['الحملة', 'آخر يوم صرف', 'صرف 30 يوم', 'طلبات 30 يوم', 'مبيعات 30 يوم', 'ROAS 30 يوم', 'تكلفة الطلب 30 يوم', 'الصرف كله', 'الطلبات كلها', 'ROAS الكلي'];
-    rows = DATA.campaigns.rows.filter(r => !only || +r[2] > 0).map(r => [`<td class="wrap">${r[0]}</td>`, `<td>${r[1]}</td>`, n(r[2]), n(r[3]), n(r[4]), `<td>${roasPill(r[5])}</td>`, n(r[6]), n(r[7]), n(r[8]), `<td>${roasPill(r[10])}</td>`]);
-  } else {
-    const src = adTab === 's' ? (DATA.adsets || { rows: [] }) : (DATA.ads || { rows: [] });
-    const isAd = adTab === 'a';
-    head = [isAd ? 'الإعلان' : 'مجموعة الإعلانات', isAd ? 'المجموعة' : 'الحملة', 'آخر يوم صرف', 'صرف 30 يوم', 'طلبات 30 يوم', 'ROAS 30 يوم', 'تكلفة الطلب 30 يوم', 'الصرف كله', 'الطلبات كلها', 'ROAS الكلي', 'CTR %'];
-    if (isAd) head = head.concat(['تكرار 7 أيام', 'CTR 7 أيام', 'التقييم']);
-    rows = src.rows.filter(r => !only || +r[3] > 0 || +r[4] > 0).map(r => {
-      const base = [`<td class="wrap">${r[0]}</td>`, `<td class="wrap">${r[1]}</td>`, `<td>${r[2]}</td>`, n(r[3]), n(r[4]), `<td>${roasPill(r[6])}</td>`, n(r[7]), n(r[8]), n(r[9]), `<td>${roasPill(r[11])}</td>`, `<td class="n">${r[13] === '' ? '—' : r[13]}</td>`];
-      return isAd ? base.concat([`<td class="n">${r[15] === '' ? '—' : r[15]}</td>`, `<td class="n">${r[16] === '' ? '—' : r[16]}</td>`, `<td>${tagFor(r[18])}</td>`]) : base;
-    });
-    note = isAd ? ' • الطلبات بتتربط بالإعلان من اسمه في الرابط، فممكن شوية طلبات ماتتربطش' : '';
-  }
-  document.getElementById('adNote').textContent = note;
-  document.getElementById('tCamps').innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => '<tr>' + r.join('') + '</tr>').join('') || `<tr><td colspan="${head.length}">مفيش بيانات</td></tr>`}</tbody>`;
-}
-function n(v) { return `<td class="n">${num(v)}</td>`; }
 
-// ---- install as app (PWA) ----
+/* ---------- install as app (PWA) ---------- */
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 (function () {
-  const btn = document.getElementById('installBtn'), hint = document.getElementById('iosHint');
-  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  if (standalone) return;
+  const btn = $('installBtn'), hint = $('iosHint');
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   let deferred = null;
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; btn.hidden = false; });
   window.addEventListener('appinstalled', () => { btn.hidden = true; deferred = null; });
   if (ios) btn.hidden = false;
-  btn.onclick = async () => {
-    if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; btn.hidden = true; }
-    else hint.classList.toggle('on');
-  };
+  btn.onclick = async () => { if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; btn.hidden = true; } else hint.classList.toggle('on'); };
 })();
 
+buildFilters();
 load();
 </script>
 </body>
